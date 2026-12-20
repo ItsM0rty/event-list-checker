@@ -1,0 +1,264 @@
+{
+  "sheetUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0",
+  "exportUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/export?format=xlsx",
+  "documentTitle": "[Unofficial] Events List for SXSW 2026 (By Andrew Yeung)",
+  "firstSheetName": "Events",
+  "fetchedAt": "2026-12-20T12:24:41.476Z",
+  "httpStatus": 200,
+  "header": {
+    "row": 7,
+    "columns": [
+      "Event Name",
+      "Date",
+      "Time",
+      "Location",
+      "Cost",
+      "Andrew's Recommendation"
+    ]
+  },
+  "rows": [
+    {
+      "row": 156,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "OpenCoffee Club Austin - Special Edition SXSW 2026"
+        },
+        "date": {
+          "type": "number",
+          "value": 46093
+        },
+        "time": {
+          "type": "string",
+          "value": "8:30 AM - 10:30 AM"
+        },
+        "location": {
+          "type": "string",
+          "value": "Register to See Address"
+        },
+        "cost": {
+          "type": "number",
+          "value": 10
+        }
+      },
+      "link": "https://luma.com/opencoffee"
+    },
+    {
+      "row": 159,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "Blueprints, hosted by Entreprenista and The Riveter"
+        },
+        "date": {
+          "type": "number",
+          "value": 46093
+        },
+        "time": {
+          "type": "string",
+          "value": "10:00 AM - 1:00 PM "
+        },
+        "location": {
+          "type": "string",
+          "value": "Hotel ZaZa Austin Downtown, 400 Lavaca St, Austin, TX 78701, United States"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Approval Required"
+        }
+      },
+      "link": "https://luma.com/ff6k9mib"
+    },
+    {
+      "row": 171,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "AI Builders, Founders, & Execs • 2Hr SXSW Kickoff Cocktail Party"
+        },
+        "date": {
+          "type": "number",
+          "value": 46093
+        },
+        "time": {
+          "type": "string",
+          "value": "2:00 PM - 4:00 PM "
+        },
+        "location": {
+          "type": "string",
+          "value": "The Belmont, 305 W 6th St, Austin, TX 78701, United States"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Approval Required"
+        }
+      },
+      "link": "https://luma.com/mt4c4mrj"
+    },
+    {
+      "row": 175,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "🇺🇸 America House: Startup & Tech Ecosystem Leaders Gather From Across the United States"
+        },
+        "date": {
+          "type": "number",
+          "value": 46093
+        },
+        "time": {
+          "type": "string",
+          "value": "3:30 PM - 8:00 PM"
+        },
+        "location": {
+          "type": "string",
+          "value": "Register to See Address"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Approval Required"
+        }
+      },
+      "link": "https://luma.com/america-house-austin-2026"
+    },
+    {
+      "row": 198,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "THE COOL KIDS HOUSE SXSW"
+        },
+        "date": {
+          "type": "number",
+          "value": 46093
+        },
+        "time": {
+          "type": "number",
+          "value": 0.875
+        },
+        "location": {
+          "type": "string",
+          "value": "Register to See Address"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Approval Required"
+        }
+      },
+      "link": "https://luma.com/fr3ufhti"
+    },
+    {
+      "row": 204,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "Travel Tech Breakfast: SXSW 2026"
+        },
+        "date": {
+          "type": "number",
+          "value": 46094
+        },
+        "time": {
+          "type": "string",
+          "value": "7:30 AM - 9:30 AM"
+        },
+        "location": {
+          "type": "string",
+          "value": "Register to See Address"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Approval Required"
+        }
+      },
+      "link": "https://luma.com/3qb3fwny"
+    },
+    {
+      "row": 214,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "Mercury Pop-Up at SXSW: Built to Your Standards"
+        },
+        "date": {
+          "type": "number",
+          "value": 46094
+        },
+        "time": {
+          "type": "string",
+          "value": "10:00 AM - 6:00 PM "
+        },
+        "location": {
+          "type": "string",
+          "value": "Northeast corner of 2nd Street x Brazos Street, Austin TX"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Register"
+        }
+      },
+      "link": "https://luma.com/Mercury_SXSW_2026"
+    },
+    {
+      "row": 224,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "Hotel Bubbl Club – #SXSW2026"
+        },
+        "date": {
+          "type": "number",
+          "value": 46094
+        },
+        "time": {
+          "type": "string",
+          "value": "12:00 PM - 11:00 PM "
+        },
+        "location": {
+          "type": "string",
+          "value": "Austin Convention Center, 500 E Cesar Chavez St, Austin, TX 78701, United States"
+        },
+        "cost": {
+          "type": "string",
+          "value": "$150–$300/night"
+        }
+      },
+      "link": "https://luma.com/x02fc1cv"
+    },
+    {
+      "row": 249,
+      "hidden": true,
+      "cells": {
+        "name": {
+          "type": "string",
+          "value": "South Asian Collective @ SXSW"
+        },
+        "date": {
+          "type": "number",
+          "value": 46094
+        },
+        "time": {
+          "type": "string",
+          "value": "7:00 PM - 10:00 PM"
+        },
+        "location": {
+          "type": "string",
+          "value": "Register to See Address"
+        },
+        "cost": {
+          "type": "string",
+          "value": "Approval Required"
+        }
+      },
+      "link": "https://luma.com/asan-sac-sxsw-26"
+    }
+  ]
+}

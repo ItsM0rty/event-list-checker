@@ -1,0 +1,17 @@
+{
+  "name": "event-list-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compares rows in a public events sheet with their Luma pages and shows what needs a second look.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "snapshot": "node scripts/snapshot.mjs",
+    "snapshot:offline": "node scripts/snapshot.mjs --offline",
+    "test": "node --test test/*.test.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

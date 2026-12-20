@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event list checker: sheet vs Luma page</title>
+    <meta
+      name="description"
+      content="A small demo that compares rows in a public SXSW events sheet with their Luma pages and marks what needs a second look."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%231c1b19'/%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#results">Skip to results</a>
+    <header class="intro">
+      <p class="eyebrow">Independent demo</p>
+      <h1>Does the sheet still match the event page?</h1>
+      <p class="lead">
+        I took a few rows from a public SXSW 2026 events sheet and compared each one w/ the Luma page it links to.
+        A difference is something to look at, not a mistake. Times can change after an event, and a sheet might list doors
+        instead of the start.
+      </p>
+      <div class="snapshot" id="snapshot-info" role="note" aria-live="polite">
+        <p>Loading the saved snapshot…</p>
+      </div>
+    </header>
+
+    <main id="results" tabindex="-1">
+      <section aria-labelledby="summary-heading" class="summary">
+        <h2 id="summary-heading" class="visually-hidden">Summary and filters</h2>
+        <div class="filters" role="group" aria-label="Show rows">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">
+            <span class="filter-count" data-count="all">0</span> All rows
+          </button>
+          <button type="button" class="filter" data-filter="review" aria-pressed="false">
+            <span class="filter-count" data-count="review">0</span> Review difference
+          </button>
+          <button type="button" class="filter" data-filter="match" aria-pressed="false">
+            <span class="filter-count" data-count="match">0</span> Matches
+          </button>
+          <button type="button" class="filter" data-filter="unchecked" aria-pressed="false">
+            <span class="filter-count" data-count="unchecked">0</span> Couldn't check
+          </button>
+        </div>
+      </section>
+
+      <ol class="cards" id="cards" aria-label="Checked rows"></ol>
+      <noscript><p class="notice">This page needs JavaScript to show the snapshot. The raw data is in <a href="data/snapshot.json">data/snapshot.json</a>.</p></noscript>
+    </main>
+
+    <footer class="about">
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <ol>
+          <li>A script downloads the sheet's public .xlsx export and reads the date, time and link for each sampled row.</li>
+          <li>It opens each Luma link and reads the event's start time and timezone from the data embedded in the page.</li>
+          <li>It converts the page's start to Austin time and compares it w/ the sheet. Anything it can't read is marked "couldn't check" w/ the reason.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Limits</h2>
+        <ul>
+          <li>This is a snapshot. GitHub Pages only serves files, so nothing here refreshes until someone re-runs the script.</li>
+          <li>These events happened in March. A page can be edited afterward, so a difference today doesn't mean the sheet was wrong then.</li>
+          <li>It checks a small sample, Luma links only, and only the date and start time.</li>
+          <li>The sheet doesn't state a timezone. I assume its times are Austin local time.</li>
+        </ul>
+      </section>
+      <p class="fineprint">
+        Built by Suyash Bhattarai as an independent demo. It isn't made by or for Fibe, Luma or SXSW, and it only reads
+        public pages. Code and data:
+        <a href="https://github.com/ItsM0rty/event-list-checker">github.com/ItsM0rty/event-list-checker</a>.
+      </p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

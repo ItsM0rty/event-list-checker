@@ -1,0 +1,326 @@
+{
+  "generatedAt": "2026-12-20T12:26:53.146Z",
+  "mode": "rebuilt from saved copies in raw/",
+  "compareTimezone": "America/Chicago",
+  "sheet": {
+    "title": "[Unofficial] Events List for SXSW 2026 (By Andrew Yeung)",
+    "url": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0",
+    "tab": "Events",
+    "fetchedAt": "2026-12-20T12:24:41.476Z"
+  },
+  "counts": {
+    "match": 3,
+    "review": 3,
+    "unchecked": 3
+  },
+  "results": [
+    {
+      "row": 159,
+      "name": "Blueprints, hosted by Entreprenista and The Riveter",
+      "link": "https://luma.com/ff6k9mib",
+      "sheet": {
+        "date": "2026-03-12",
+        "start": "10:00 AM",
+        "rawTime": "10:00 AM - 1:00 PM ",
+        "rawDate": 46093,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/ff6k9mib",
+        "finalUrl": "https://luma.com/ff6k9mib",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:20.266Z",
+        "state": "event",
+        "name": "Blueprints, hosted by Entreprenista and The Riveter",
+        "date": "2026-03-12",
+        "start": "10:00 AM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-12",
+        "end": "1:00 PM",
+        "pageTimezone": "America/Chicago",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-12T15:00:00.000Z",
+          "end_at": "2026-03-12T18:00:00.000Z",
+          "timezone": "America/Chicago"
+        }
+      },
+      "notes": [],
+      "result": "match",
+      "summary": "Same date and start time (10:00 AM).",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A159"
+    },
+    {
+      "row": 171,
+      "name": "AI Builders, Founders, & Execs • 2Hr SXSW Kickoff Cocktail Party",
+      "link": "https://luma.com/mt4c4mrj",
+      "sheet": {
+        "date": "2026-03-12",
+        "start": "2:00 PM",
+        "rawTime": "2:00 PM - 4:00 PM ",
+        "rawDate": 46093,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/mt4c4mrj",
+        "finalUrl": "https://luma.com/mt4c4mrj",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:26.831Z",
+        "state": "event",
+        "name": "AI Builders, Founders, & Execs • 2Hr SXSW Kickoff Cocktail Party",
+        "date": "2026-03-12",
+        "start": "2:00 PM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-12",
+        "end": "4:00 PM",
+        "pageTimezone": "America/Chicago",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-12T19:00:00.000Z",
+          "end_at": "2026-03-12T21:00:00.000Z",
+          "timezone": "America/Chicago"
+        }
+      },
+      "notes": [],
+      "result": "match",
+      "summary": "Same date and start time (2:00 PM).",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A171"
+    },
+    {
+      "row": 214,
+      "name": "Mercury Pop-Up at SXSW: Built to Your Standards",
+      "link": "https://luma.com/Mercury_SXSW_2026",
+      "sheet": {
+        "date": "2026-03-13",
+        "start": "10:00 AM",
+        "rawTime": "10:00 AM - 6:00 PM ",
+        "rawDate": 46094,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/Mercury_SXSW_2026",
+        "finalUrl": "https://luma.com/Mercury_SXSW_2026",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:30.406Z",
+        "state": "event",
+        "name": "Mercury Pop-Up at SXSW: Built to Your Standards",
+        "date": "2026-03-13",
+        "start": "10:00 AM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-15",
+        "end": "6:00 PM",
+        "pageTimezone": "America/Los_Angeles",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-13T15:00:00.000Z",
+          "end_at": "2026-03-15T23:00:00.000Z",
+          "timezone": "America/Los_Angeles"
+        }
+      },
+      "notes": [
+        "The page is set to America/Los_Angeles, where it starts at 8:00 AM PDT. In Austin time that's 10:00 AM CDT."
+      ],
+      "result": "match",
+      "summary": "Same date and start time (10:00 AM).",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A214"
+    },
+    {
+      "row": 175,
+      "name": "🇺🇸 America House: Startup & Tech Ecosystem Leaders Gather From Across the United States",
+      "link": "https://luma.com/america-house-austin-2026",
+      "sheet": {
+        "date": "2026-03-12",
+        "start": "3:30 PM",
+        "rawTime": "3:30 PM - 8:00 PM",
+        "rawDate": 46093,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/america-house-austin-2026",
+        "finalUrl": "https://luma.com/america-house-austin-2026",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:34.563Z",
+        "state": "event",
+        "name": "🇺🇸 America House: Startup & Tech Ecosystem Leaders Gather From Across the United States",
+        "date": "2026-03-12",
+        "start": "2:00 PM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-12",
+        "end": "6:00 PM",
+        "pageTimezone": "America/Chicago",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-12T19:00:00.000Z",
+          "end_at": "2026-03-12T23:00:00.000Z",
+          "timezone": "America/Chicago"
+        }
+      },
+      "notes": [],
+      "result": "review",
+      "summary": "Same date. The page starts 1 hr 30 min earlier than the sheet (2:00 PM vs 3:30 PM).",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A175"
+    },
+    {
+      "row": 204,
+      "name": "Travel Tech Breakfast: SXSW 2026",
+      "link": "https://luma.com/3qb3fwny",
+      "sheet": {
+        "date": "2026-03-13",
+        "start": "7:30 AM",
+        "rawTime": "7:30 AM - 9:30 AM",
+        "rawDate": 46094,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/3qb3fwny",
+        "finalUrl": "https://luma.com/3qb3fwny",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:37.284Z",
+        "state": "event",
+        "name": "Travel Tech Breakfast: SXSW 2026",
+        "date": "2026-03-13",
+        "start": "8:30 AM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-13",
+        "end": "10:30 AM",
+        "pageTimezone": "America/Chicago",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-13T13:30:00.000Z",
+          "end_at": "2026-03-13T15:30:00.000Z",
+          "timezone": "America/Chicago"
+        }
+      },
+      "notes": [
+        "Exactly an hour apart. That can come from a timezone setting on either side."
+      ],
+      "result": "review",
+      "summary": "Same date. The page starts 1 hr later than the sheet (8:30 AM vs 7:30 AM).",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A204"
+    },
+    {
+      "row": 249,
+      "name": "South Asian Collective @ SXSW",
+      "link": "https://luma.com/asan-sac-sxsw-26",
+      "sheet": {
+        "date": "2026-03-13",
+        "start": "7:00 PM",
+        "rawTime": "7:00 PM - 10:00 PM",
+        "rawDate": 46094,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/asan-sac-sxsw-26",
+        "finalUrl": "https://luma.com/asan-sac-sxsw-26",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:40.937Z",
+        "state": "event",
+        "name": "South Asian Advantage @ SXSW",
+        "date": "2026-03-13",
+        "start": "10:30 AM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-13",
+        "end": "7:30 PM",
+        "pageTimezone": "America/Chicago",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-13T15:30:00.000Z",
+          "end_at": "2026-03-14T00:30:00.000Z",
+          "timezone": "America/Chicago"
+        }
+      },
+      "notes": [
+        "The page uses a different name: \"South Asian Advantage @ SXSW\". Worth a look to make sure the link points to the right event."
+      ],
+      "result": "review",
+      "summary": "Same date. The page starts 8 hr 30 min earlier than the sheet (10:30 AM vs 7:00 PM).",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A249"
+    },
+    {
+      "row": 224,
+      "name": "Hotel Bubbl Club – #SXSW2026",
+      "link": "https://luma.com/x02fc1cv",
+      "sheet": {
+        "date": "2026-03-13",
+        "start": "12:00 PM",
+        "rawTime": "12:00 PM - 11:00 PM ",
+        "rawDate": 46094,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/x02fc1cv",
+        "finalUrl": "https://luma.com/x02fc1cv",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:44.053Z",
+        "state": "event",
+        "name": "Stay & Connect in Bubbl Houses - #SXSW2026",
+        "date": "2026-03-12",
+        "start": "12:00 PM",
+        "zoneAbbr": "CDT",
+        "endDate": "2026-03-18",
+        "end": "11:00 PM",
+        "pageTimezone": "America/Chicago",
+        "evidence": {
+          "path": "__NEXT_DATA__ › props.pageProps.initialData.data.event",
+          "start_at": "2026-03-12T17:00:00.000Z",
+          "end_at": "2026-03-19T04:00:00.000Z",
+          "timezone": "America/Chicago"
+        }
+      },
+      "notes": [
+        "The page uses a different name: \"Stay & Connect in Bubbl Houses - #SXSW2026\". Worth a look to make sure the link points to the right event."
+      ],
+      "result": "unchecked",
+      "summary": "The page lists one start time for an event that runs Thu, Mar 12 to Wed, Mar 18. The date fits, but the page doesn't say when Fri, Mar 13 starts.",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A224"
+    },
+    {
+      "row": 156,
+      "name": "OpenCoffee Club Austin - Special Edition SXSW 2026",
+      "link": "https://luma.com/opencoffee",
+      "sheet": {
+        "date": "2026-03-12",
+        "start": "8:30 AM",
+        "rawTime": "8:30 AM - 10:30 AM",
+        "rawDate": 46093,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/opencoffee",
+        "finalUrl": "https://luma.com/opencoffee",
+        "status": 200,
+        "checkedAt": "2026-12-20T12:23:46.043Z",
+        "state": "calendar"
+      },
+      "notes": [],
+      "result": "unchecked",
+      "summary": "This link opens a Luma calendar (\"OpenCoffee Club\"), not a single event, so there's no one start time to compare.",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A156"
+    },
+    {
+      "row": 198,
+      "name": "THE COOL KIDS HOUSE SXSW",
+      "link": "https://luma.com/fr3ufhti",
+      "sheet": {
+        "date": "2026-03-12",
+        "start": "9:00 PM",
+        "rawTime": "0.875",
+        "rawDate": 46093,
+        "hidden": true
+      },
+      "page": {
+        "url": "https://luma.com/fr3ufhti",
+        "finalUrl": "https://luma.com/fr3ufhti",
+        "status": 404,
+        "checkedAt": "2026-12-20T12:23:47.645Z",
+        "state": "not_found"
+      },
+      "notes": [
+        "The sheet stores this time as the number 0.875; that's 9:00 PM."
+      ],
+      "result": "unchecked",
+      "summary": "Luma answered 404 Not Found when I checked.",
+      "sheetRowUrl": "https://docs.google.com/spreadsheets/d/1yNnnzEFYqa0N4p4kcIx4JQDz62dUR27wdMipnMy1ddg/edit#gid=0&range=A198"
+    }
+  ]
+}
