@@ -1,18 +1,8 @@
 // Renders data/snapshot.json. Everything from the sheet or Luma goes in as text, never HTML.
 
-const LABELS = {
-  match: "Matches",
-  review: "Review difference",
-  unchecked: "Couldn't check",
-};
+const LABELS = { review: "Worth a look", unchecked: "Couldn't check", match: "Matches" };
 
-const ICONS = {
-  match: '<path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
-  review: '<path d="M10 3.5l7.5 13h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8.5v3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.4" r="1.1" fill="currentColor"/>',
-  unchecked: '<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 10h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-};
-
-// Shown first because they're the rows someone would act on.
+// Rows someone would act on come first.
 const ORDER = { review: 0, unchecked: 1, match: 2 };
 
 function el(tag, attrs = {}, ...children) {
@@ -30,16 +20,7 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-function icon(result) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 20 20");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  svg.innerHTML = ICONS[result];
-  return svg;
-}
-
-const formatDay = (iso) => {
+const formatDay = (iso, withYear = false) => {
   if (!iso) return null;
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
@@ -47,19 +28,34 @@ const formatDay = (iso) => {
     weekday: "short",
     month: "short",
     day: "numeric",
-    year: "numeric",
+    ...(withYear ? { year: "numeric" } : {}),
   });
 };
 
 const formatInstant = (iso) =>
-  `${new Date(iso).toLocaleString("en-US", {
-    timeZone: "UTC",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  })} UTC`;
+  `${new Date(iso).toLocaleString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })} UTC`;
+
+// Windows has no flag emoji and prints the letters instead ("US America House"), so flags are
+// left out of the display name. The evidence panel still shows the sheet's text as is.
+const displayName = (name) => String(name ?? "").replace(/[\u{1F1E6}-\u{1F1FF}]{2}\s*/gu, "").trim();
+
+const toMinutes = (clock) => {
+  const m = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(clock ?? "");
+  if (!m) return null;
+  return ((Number(m[1]) % 12) + (m[3] === "PM" ? 12 : 0)) * 60 + Number(m[2]);
+};
+
+function shiftText(sheetClock, pageClock) {
+  const a = toMinutes(sheetClock);
+  const b = toMinutes(pageClock);
+  if (a === null || b === null) return null;
+  const diff = b - a;
+  const abs = Math.abs(diff);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  const amount = [h ? `${h} hr` : "", m ? `${m} min` : ""].filter(Boolean).join(" ");
+  return `Luma starts ${amount} ${diff > 0 ? "later" : "earlier"} than the sheet.`;
+}
 
 function externalLink(href, text) {
   return el(
@@ -71,56 +67,83 @@ function externalLink(href, text) {
   );
 }
 
-function compareTable(r) {
+function timeCell(label, value, { sub, differs, missing, dim } = {}) {
+  const cls = ["time-value", differs && "differs", missing && "missing", dim && "dim"].filter(Boolean).join(" ");
+  return el(
+    "div",
+    { class: "time" },
+    el("span", { class: "time-label" }, label, el("span", { class: "visually-hidden", text: ": " })),
+    el("span", { class: cls }, missing ? el("span", { "aria-hidden": "true", text: "—" }) : value, missing ? el("span", { class: "visually-hidden", text: "no time" }) : null),
+    differs ? el("span", { class: "visually-hidden", text: " (differs)" }) : null,
+    sub ? el("span", { class: "time-sub", text: sub }) : null,
+  );
+}
+
+function times(r) {
   const page = r.page ?? {};
   const hasPage = page.state === "event";
-  const dateDiffers = hasPage && r.sheet.date && page.date !== r.sheet.date && r.result === "review";
-  const startDiffers = hasPage && r.sheet.start && page.start !== r.sheet.start && page.date === r.sheet.date;
-
-  const sheetCell = (value, differs, label) =>
-    el("td", { "data-label": label, class: differs ? "differs" : null }, value ?? el("span", { class: "sub", text: "Not readable" }));
-
-  const pageCell = (value, sub, differs, label) => {
-    if (!hasPage) return el("td", { "data-label": label }, el("span", { class: "sub", text: "Not available" }));
-    return el(
-      "td",
-      { "data-label": label, class: differs ? "differs" : null },
-      value,
-      differs ? el("span", { class: "differs-tag", text: " differs" }) : null,
-      sub ? el("span", { class: "sub", text: sub }) : null,
-    );
-  };
-
-  const multiDay = hasPage && page.endDate && page.endDate !== page.date && r.result === "unchecked";
-  const dateSub = multiDay ? `Runs until ${formatDay(page.endDate)}` : null;
-  let zoneSub = null;
-  if (hasPage) {
-    zoneSub =
-      page.pageTimezone && page.pageTimezone !== "America/Chicago"
-        ? `${page.zoneAbbr}, converted from the page's ${page.pageTimezone}`
-        : `${page.zoneAbbr}, Austin time`;
-    if (multiDay) zoneSub = `First day only (${formatDay(page.date)}), ${zoneSub}`;
+  const sheetCell = timeCell("Sheet", r.sheet.start, { missing: !r.sheet.start });
+  if (!hasPage) {
+    return [sheetCell, timeCell("Luma", null, { missing: true, sub: page.status === 404 ? "Page not found" : "No single event" })];
   }
+  const sameDay = page.date === r.sheet.date;
+  const startDiffers = r.result === "review" && sameDay && page.start !== r.sheet.start;
+  const dateDiffers = r.result === "review" && !sameDay;
+  let sub;
+  if (r.result === "unchecked" && page.endDate && page.endDate !== page.date) {
+    sub = `First day only (${formatDay(page.date)})`;
+  } else if (dateDiffers) {
+    sub = formatDay(page.date);
+  } else if (page.pageTimezone && page.pageTimezone !== "America/Chicago") {
+    sub = `Page set to ${cityOf(page.pageTimezone)} time`;
+  }
+  return [
+    sheetCell,
+    timeCell("Luma", page.start, { differs: startDiffers || dateDiffers, dim: r.result === "unchecked", sub }),
+  ];
+}
 
-  return el(
-    "table",
-    { class: "compare" },
-    el("caption", { class: "visually-hidden", text: `Sheet and Luma page values for row ${r.row}` }),
-    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, el("span", { class: "visually-hidden", text: "Field" })), el("th", { scope: "col", text: "In the sheet" }), el("th", { scope: "col", text: "On the Luma page" }))),
-    el(
-      "tbody",
-      {},
-      el("tr", {}, el("th", { scope: "row", text: "Date" }), sheetCell(formatDay(r.sheet.date), dateDiffers, "In the sheet"), pageCell(formatDay(page.date), dateSub, dateDiffers, "On the Luma page")),
-      el("tr", {}, el("th", { scope: "row", text: "Start time" }), sheetCell(r.sheet.start, startDiffers, "In the sheet"), pageCell(page.start, zoneSub, startDiffers, "On the Luma page")),
-    ),
-  );
+const sameName = (a, b) => {
+  const norm = (x) => String(x ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+  return norm(a) === norm(b);
+};
+
+const cityOf = (zone) => zone.split("/").pop().replace(/_/g, " ");
+
+// Short notes built from the snapshot's fields. The checker's longer wording stays in snapshot.json.
+function notes(r) {
+  const page = r.page ?? {};
+  const lines = [];
+  if (r.result === "review" && page.date === r.sheet.date) {
+    lines.push(shiftText(r.sheet.start, page.start) ?? r.summary);
+    if (Math.abs(toMinutes(page.start) - toMinutes(r.sheet.start)) === 60) {
+      lines.push("An exact hour apart, which can come from a timezone setting on either side.");
+    }
+  } else if (r.result === "unchecked") {
+    if (page.state === "calendar") lines.push("The link opens a Luma calendar, not a single event.");
+    else if (page.state === "not_found") lines.push("Luma returned 404 Not Found when I checked.");
+    else if (page.state === "event" && page.endDate && page.endDate !== page.date) {
+      lines.push(`One listing runs ${formatDay(page.date)} to ${formatDay(page.endDate)}, so the page only gives the first day's start.`);
+    } else lines.push(r.summary);
+  } else if (r.result === "review") {
+    lines.push(r.summary);
+  }
+  if (r.result === "match" && page.pageTimezone && page.pageTimezone !== "America/Chicago") {
+    lines.push(`The page is set to ${cityOf(page.pageTimezone)} time. Converted to Austin time it's the same start.`);
+  }
+  if (page.state === "event" && page.name && !sameName(page.name, r.name)) {
+    lines.push(`Luma calls it "${page.name}".`);
+  }
+  return lines.map((t) => el("p", { class: "note", text: t }));
 }
 
 function evidence(r) {
   const page = r.page ?? {};
+  const list = (rows) => el("dl", {}, rows.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", {}, v)]));
   const sheetRows = [
     ["Row", `${r.row}${r.sheet.hidden ? " (hidden in the sheet)" : ""}`],
-    ["Date cell", el("span", {}, el("code", { text: String(r.sheet.rawDate) }), ` is a day count; that's ${formatDay(r.sheet.date)}`)],
+    ["Event name", r.name ?? "(empty)"],
+    ["Date cell", el("span", {}, el("code", { text: String(r.sheet.rawDate) }), ` = ${formatDay(r.sheet.date, true)}`)],
     ["Time cell", el("code", { text: r.sheet.rawTime ?? "(empty)" })],
   ];
   const pageRows = [
@@ -130,84 +153,59 @@ function evidence(r) {
   ];
   if (page.evidence) {
     pageRows.push(
+      ["Event name", page.name ?? "(none)"],
       ["start_at", el("code", { text: page.evidence.start_at })],
       ["end_at", el("code", { text: page.evidence.end_at ?? "(none)" })],
       ["timezone", el("code", { text: page.evidence.timezone ?? "(none)" })],
-      ["Read from", el("code", { text: page.evidence.path })],
     );
   }
-  const list = (rows) => el("dl", {}, rows.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", {}, v)]));
   return el(
     "details",
     { class: "evidence" },
-    el("summary", { text: "Source evidence" }),
-    el(
-      "div",
-      { class: "evidence-grid" },
-      el("div", {}, el("h4", { text: "Sheet export" }), list(sheetRows)),
-      el("div", {}, el("h4", { text: "Luma page" }), list(pageRows)),
-    ),
+    el("summary", { text: "Evidence" }),
+    el("div", { class: "evidence-panel" }, el("div", {}, el("h4", { text: "From the sheet export" }), list(sheetRows)), el("div", {}, el("h4", { text: "From the Luma page" }), list(pageRows))),
   );
 }
 
-function card(r) {
-  const label = LABELS[r.result];
-  const name = r.name ?? `Row ${r.row}`;
-  const meta = [`Sheet row ${r.row}`, r.sheet?.hidden ? "hidden in the sheet" : null, r.page?.checkedAt ? `page checked ${formatInstant(r.page.checkedAt)}` : null]
-    .filter(Boolean)
-    .join(" · ");
+function row(r) {
+  const name = displayName(r.name) || `Row ${r.row}`;
+  const when = `${formatDay(r.sheet.date)}, sheet row ${r.row}`;
   return el(
     "li",
-    { class: "card", "data-result": r.result },
+    { class: "row", id: `row-${r.row}`, "data-result": r.result },
     el(
       "div",
-      { class: "card-head" },
-      el("div", {}, el("h3", { text: name }), el("p", { class: "meta", text: meta })),
-      el("span", { class: "badge", "data-result": r.result }, icon(r.result), label),
+      { class: "row-main" },
+      el("div", { class: "event" }, el("h3", { class: "event-name", text: name }), el("p", { class: "when", text: when })),
+      times(r),
+      el("p", { class: "status", "data-result": r.result, text: LABELS[r.result] }),
     ),
-    el("p", { class: "verdict", text: r.summary }),
-    r.sheet ? compareTable(r) : null,
-    r.notes?.length ? el("ul", { class: "notes" }, r.notes.map((n) => el("li", { text: n }))) : null,
+    notes(r),
     el(
-      "ul",
-      { class: "links" },
-      r.sheetRowUrl
-        ? el("li", {}, externalLink(r.sheetRowUrl, `Open sheet row ${r.row}`))
-        : null,
-      r.page?.url ? el("li", {}, externalLink(r.page.url, "Open the Luma page")) : null,
+      "div",
+      { class: "row-links" },
+      r.sheetRowUrl ? externalLink(r.sheetRowUrl, `Sheet row ${r.row}`) : null,
+      r.page?.url ? externalLink(r.page.url, "Luma page") : null,
+      r.page ? evidence(r) : null,
     ),
-    r.sheet && r.page ? evidence(r) : null,
   );
 }
 
-function renderInfo(snap) {
-  const box = document.getElementById("snapshot-info");
+function renderFacts(snap) {
   const pageTimes = snap.results.map((r) => r.page?.checkedAt).filter(Boolean).sort();
-  const checked =
-    pageTimes.length > 0
-      ? `${formatInstant(pageTimes[0])}${pageTimes.length > 1 && pageTimes.at(-1).slice(0, 16) !== pageTimes[0].slice(0, 16) ? ` to ${new Date(pageTimes.at(-1)).toLocaleTimeString("en-US", { timeZone: "UTC", hour: "numeric", minute: "2-digit" })} UTC` : ""}`
-      : "Not recorded";
-  box.replaceChildren(
-    el(
-      "dl",
-      {},
-      el("div", {}, el("dt", { text: "Source sheet" }), el("dd", {}, externalLink(snap.sheet.url, snap.sheet.title))),
-      el("div", {}, el("dt", { text: "Sheet read" }), el("dd", { text: formatInstant(snap.sheet.fetchedAt) })),
-      el("div", {}, el("dt", { text: "Luma pages checked" }), el("dd", { text: checked })),
-      el("div", {}, el("dt", { text: "Times compared in" }), el("dd", { text: `Austin time (${snap.compareTimezone})` })),
-    ),
-    el(
-      "p",
-      { class: "static-note" },
-      `This is a saved snapshot, not a live check. The page doesn't fetch anything and won't update on its own. The script that made it is in the repo; re-running it builds a new snapshot.`,
-    ),
-  );
+  const facts = [
+    ["Sheet", externalLink(snap.sheet.url, snap.sheet.title)],
+    ["Sheet read", formatInstant(snap.sheet.fetchedAt)],
+    ["Luma pages checked", pageTimes.length ? formatInstant(pageTimes[0]) : "Not recorded"],
+    ["Times compared in", `Austin time (${snap.compareTimezone})`],
+    ["Rows checked", `${snap.results.length} of the sheet's 2026 rows`],
+  ];
+  document.getElementById("facts").replaceChildren(...facts.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", {}, v)]));
 }
 
 function setupFilters(snap) {
   const buttons = [...document.querySelectorAll(".filter")];
-  const status = el("p", { class: "visually-hidden", role: "status", "aria-live": "polite" });
-  document.querySelector(".summary").append(status);
+  const status = document.getElementById("filter-status");
   const counts = { all: snap.results.length, ...snap.counts };
   for (const [key, value] of Object.entries(counts)) {
     const target = document.querySelector(`[data-count="${key}"]`);
@@ -215,7 +213,7 @@ function setupFilters(snap) {
   }
   const apply = (filter) => {
     let shown = 0;
-    for (const li of document.querySelectorAll(".card")) {
+    for (const li of document.querySelectorAll(".row")) {
       const visible = filter === "all" || li.dataset.result === filter;
       li.hidden = !visible;
       if (visible) shown += 1;
@@ -224,22 +222,49 @@ function setupFilters(snap) {
     status.textContent = `Showing ${shown} of ${snap.results.length} rows.`;
   };
   for (const b of buttons) b.addEventListener("click", () => apply(b.dataset.filter));
+  return apply;
+}
+
+// Rows are drawn after the snapshot loads, so the browser can't jump to #row-175 by itself.
+function followHash(applyFilter) {
+  for (const li of document.querySelectorAll(".row.is-target")) li.classList.remove("is-target");
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  if (id === "method") {
+    document.getElementById("method").open = true;
+    return;
+  }
+  const target = id.startsWith("row-") ? document.getElementById(id) : null;
+  if (!target) return;
+  if (target.hidden) applyFilter("all");
+  target.classList.add("is-target");
+  target.scrollIntoView({ block: "start" });
 }
 
 async function main() {
-  const list = document.getElementById("cards");
+  const list = document.getElementById("rows");
   try {
     const res = await fetch("data/snapshot.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const snap = await res.json();
-    renderInfo(snap);
     const sorted = [...snap.results].sort((a, b) => ORDER[a.result] - ORDER[b.result] || a.row - b.row);
-    list.replaceChildren(...sorted.map(card));
-    setupFilters(snap);
+    list.replaceChildren(...sorted.map(row));
+    renderFacts(snap);
+    const applyFilter = setupFilters(snap);
+    followHash(applyFilter);
+    window.addEventListener("hashchange", () => followHash(applyFilter));
   } catch (err) {
-    document.getElementById("snapshot-info").replaceChildren(el("p", { text: "The snapshot file didn't load." }));
-    list.replaceChildren(el("li", { class: "empty", text: `Couldn't load data/snapshot.json (${err.message}).` }));
+    list.replaceChildren(el("li", { class: "empty", text: `The saved snapshot didn't load (${err.message}). The raw file is data/snapshot.json.` }));
   }
 }
+
+// The snapshot link opens "How I checked this" before the jump, so it lands on the open section.
+document.getElementById("method-link").addEventListener("click", () => {
+  document.getElementById("method").open = true;
+});
 
 main();

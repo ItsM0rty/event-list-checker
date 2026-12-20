@@ -1,6 +1,6 @@
 # Event list checker
 
-A small demo that compares rows in a public events sheet w/ the Luma pages they link to, and marks each row as **matches**, **review difference** or **couldn't check**.
+A small demo that compares rows in a public events sheet w/ the Luma pages they link to, and marks each row as **matches**, **worth a look** or **couldn't check**.
 
 Live demo: https://itsm0rty.github.io/event-list-checker/
 
@@ -13,7 +13,7 @@ I built it around one public list: [Unofficial] Events List for SXSW 2026 (By An
 For each sampled row it reads the sheet's date and start time, opens the row's Luma link, reads the event's `start_at` and `timezone` from the data embedded in the page, converts that to Austin time and compares the two.
 
 - **Matches**: same date and start time.
-- **Review difference**: the date or start time differs. That's something for a person to look at, not a confirmed mistake. A sheet might list a later session or doors time, and a page can be edited after the event.
+- **Worth a look**: both times were readable and the date or start time differs. That's something for a person to look at, not a confirmed mistake. A sheet might list a later session or doors time, and a page can be edited after the event.
 - **Couldn't check**: the link is a calendar instead of an event, Luma returned 404, the request was refused, the page had no start time, or the row is a later day of a multi-day event. The card says which.
 
 It doesn't check location, price, capacity or anything else yet.
@@ -27,14 +27,16 @@ Nine rows from the 2026 sheet, picked to cover each case:
 | 159 | Blueprints, hosted by Entreprenista and The Riveter | Matches | 10:00 AM in both |
 | 171 | AI Builders, Founders, & Execs • 2Hr SXSW Kickoff Cocktail Party | Matches | 2:00 PM in both |
 | 214 | Mercury Pop-Up at SXSW | Matches | The page is set to Pacific time (8:00 AM PDT); that's 10:00 AM in Austin, same as the sheet |
-| 175 | America House | Review | Sheet 3:30 PM, page 2:00 PM. The page's description lists 2 PM doors and a schedule after that |
-| 204 | Travel Tech Breakfast | Review | Sheet 7:30 AM, page 8:30 AM; exactly an hour apart |
-| 249 | South Asian Collective @ SXSW | Review | Sheet 7:00 PM, page 10:30 AM; the page is called "South Asian Advantage @ SXSW" |
+| 175 | America House | Worth a look | Sheet 3:30 PM, page 2:00 PM. The page's description lists 2 PM doors and a schedule after that |
+| 204 | Travel Tech Breakfast | Worth a look | Sheet 7:30 AM, page 8:30 AM; exactly an hour apart |
+| 249 | South Asian Collective @ SXSW | Worth a look | Sheet 7:00 PM, page 10:30 AM; the page is called "South Asian Advantage @ SXSW" |
 | 224 | Hotel Bubbl Club | Couldn't check | The page is one event from Mar 12 to Mar 18; it doesn't give a start time for Mar 13 |
 | 156 | OpenCoffee Club Austin | Couldn't check | The link opens a Luma calendar, not an event |
 | 198 | THE COOL KIDS HOUSE SXSW | Couldn't check | Luma returned 404 |
 
 These events were in March 2026 and I checked them in December 2026. A difference today doesn't show the sheet was wrong at the time.
+
+Each row has its own link, so you can point to one directly, like [#row-175](https://itsm0rty.github.io/event-list-checker/#row-175).
 
 ## Running it
 
@@ -74,4 +76,4 @@ I also opened four of the Luma pages and compared the date and time they show w/
 
 ## License
 
-MIT
+MIT for the code. The page uses Schibsted Grotesk, self-hosted under the SIL Open Font License (`docs/fonts/OFL.txt`).

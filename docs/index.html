@@ -3,74 +3,83 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Event list checker: sheet vs Luma page</title>
+    <title>Event list checker</title>
     <meta
       name="description"
-      content="A small demo that compares rows in a public SXSW events sheet with their Luma pages and marks what needs a second look."
+      content="Compares start times in the public SXSW 2026 events sheet with the Luma page each row links to."
     />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%231c1b19'/%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Event list checker" />
+    <meta property="og:description" content="Compares start times in the public SXSW 2026 events sheet with the Luma page each row links to." />
+    <meta property="og:url" content="https://itsm0rty.github.io/event-list-checker/" />
+    <meta property="og:image" content="https://itsm0rty.github.io/event-list-checker/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Event list checker showing sheet and Luma start times side by side, with differences highlighted." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%2315171c'/%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip" href="#results">Skip to results</a>
-    <header class="intro">
-      <p class="eyebrow">Independent demo</p>
-      <h1>Does the sheet still match the event page?</h1>
-      <p class="lead">
-        I took a few rows from a public SXSW 2026 events sheet and compared each one w/ the Luma page it links to.
-        A difference is something to look at, not a mistake. Times can change after an event, and a sheet might list doors
-        instead of the start.
+
+    <header class="masthead">
+      <h1>Event list checker</h1>
+      <p class="lede">
+        It compares start times in the public SXSW 2026 events sheet w/ the Luma page each row links to.
       </p>
-      <div class="snapshot" id="snapshot-info" role="note" aria-live="polite">
-        <p>Loading the saved snapshot…</p>
-      </div>
     </header>
 
     <main id="results" tabindex="-1">
-      <section aria-labelledby="summary-heading" class="summary">
-        <h2 id="summary-heading" class="visually-hidden">Summary and filters</h2>
+      <h2 class="visually-hidden">Results</h2>
+      <div class="controls">
         <div class="filters" role="group" aria-label="Show rows">
-          <button type="button" class="filter" data-filter="all" aria-pressed="true">
-            <span class="filter-count" data-count="all">0</span> All rows
-          </button>
-          <button type="button" class="filter" data-filter="review" aria-pressed="false">
-            <span class="filter-count" data-count="review">0</span> Review difference
-          </button>
-          <button type="button" class="filter" data-filter="match" aria-pressed="false">
-            <span class="filter-count" data-count="match">0</span> Matches
-          </button>
-          <button type="button" class="filter" data-filter="unchecked" aria-pressed="false">
-            <span class="filter-count" data-count="unchecked">0</span> Couldn't check
-          </button>
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="count" data-count="all"></span></button>
+          <button type="button" class="filter" data-filter="review" aria-pressed="false">Worth a look <span class="count" data-count="review"></span></button>
+          <button type="button" class="filter" data-filter="unchecked" aria-pressed="false">Couldn't check <span class="count" data-count="unchecked"></span></button>
+          <button type="button" class="filter" data-filter="match" aria-pressed="false">Matches <span class="count" data-count="match"></span></button>
         </div>
-      </section>
+        <p class="snapshot-line"><a href="#method" id="method-link">Saved snapshot · Austin time</a></p>
+      </div>
+      <p class="key">
+        <strong>Worth a look</strong> means both times were readable and they differ.
+        <strong>Couldn't check</strong> means one side had no start time I could compare.
+      </p>
 
-      <ol class="cards" id="cards" aria-label="Checked rows"></ol>
+      <div class="table-head" aria-hidden="true">
+        <span>Event</span><span>Sheet</span><span>Luma</span><span>Result</span>
+      </div>
+      <ol class="rows" id="rows" aria-label="Checked rows"></ol>
+      <p class="visually-hidden" role="status" aria-live="polite" id="filter-status"></p>
       <noscript><p class="notice">This page needs JavaScript to show the snapshot. The raw data is in <a href="data/snapshot.json">data/snapshot.json</a>.</p></noscript>
+
+      <details class="method" id="method">
+        <summary>How I checked this</summary>
+        <div class="method-body">
+          <p>
+            I picked nine rows from the sheet to cover each case: matching times, different times, a timezone mismatch,
+            a calendar link, a missing page and a multi-day event. For each row, a script read the date and start time
+            from the sheet, opened the Luma link, read the event's start time and timezone from the page data and
+            converted it to Austin time.
+          </p>
+          <dl class="facts" id="facts"></dl>
+          <h3>What it can't tell you</h3>
+          <ul>
+            <li>These events were in March. I checked the pages in December, so a difference shows what a page says now, not that the sheet was wrong then.</li>
+            <li>A different time can be on purpose, like doors or a later session listed in the sheet.</li>
+            <li>It's a small hand-picked sample, Luma links only, and it only compares the date and start time.</li>
+            <li>The sheet doesn't say which timezone it uses. I assumed Austin time (America/Chicago).</li>
+            <li>This page shows a saved snapshot and doesn't fetch anything. Re-running the script makes a new one.</li>
+          </ul>
+        </div>
+      </details>
     </main>
 
-    <footer class="about">
-      <section aria-labelledby="how-heading">
-        <h2 id="how-heading">How it works</h2>
-        <ol>
-          <li>A script downloads the sheet's public .xlsx export and reads the date, time and link for each sampled row.</li>
-          <li>It opens each Luma link and reads the event's start time and timezone from the data embedded in the page.</li>
-          <li>It converts the page's start to Austin time and compares it w/ the sheet. Anything it can't read is marked "couldn't check" w/ the reason.</li>
-        </ol>
-      </section>
-      <section aria-labelledby="limits-heading">
-        <h2 id="limits-heading">Limits</h2>
-        <ul>
-          <li>This is a snapshot. GitHub Pages only serves files, so nothing here refreshes until someone re-runs the script.</li>
-          <li>These events happened in March. A page can be edited afterward, so a difference today doesn't mean the sheet was wrong then.</li>
-          <li>It checks a small sample, Luma links only, and only the date and start time.</li>
-          <li>The sheet doesn't state a timezone. I assume its times are Austin local time.</li>
-        </ul>
-      </section>
-      <p class="fineprint">
-        Built by Suyash Bhattarai as an independent demo. It isn't made by or for Fibe, Luma or SXSW, and it only reads
-        public pages. Code and data:
-        <a href="https://github.com/ItsM0rty/event-list-checker">github.com/ItsM0rty/event-list-checker</a>.
+    <footer class="colophon">
+      <p>
+        Built by Suyash Bhattarai as an independent demo. It isn't made by or for Fibe, Luma or SXSW, and it only reads public pages.
+        <a href="https://github.com/ItsM0rty/event-list-checker">Code on GitHub</a>
       </p>
     </footer>
 
