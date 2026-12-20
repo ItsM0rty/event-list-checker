@@ -201,7 +201,7 @@ export function compareRow(row, page, timeZone = COMPARE_TIMEZONE) {
     );
   }
   if (namesDiffer(base.name, ev.name)) {
-    notes.push(`The page uses a different name: "${ev.name}". Worth a look to make sure the link points to the right event.`);
+    notes.push(`The page uses a different name: "${ev.name}". Check that the link points to the right event.`);
   }
 
   if (!sheetDate) {

@@ -1,6 +1,6 @@
 // Renders data/snapshot.json. Everything from the sheet or Luma goes in as text, never HTML.
 
-const LABELS = { review: "Worth a look", unchecked: "Couldn't check", match: "Matches" };
+const LABELS = { review: "Mismatch", unchecked: "Couldn't check", match: "Matches" };
 
 // Rows someone would act on come first.
 const ORDER = { review: 0, unchecked: 1, match: 2 };

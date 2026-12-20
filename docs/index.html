@@ -12,7 +12,7 @@
     <meta property="og:title" content="Event list checker" />
     <meta property="og:description" content="Compares start times in the public SXSW 2026 events sheet with the Luma page each row links to." />
     <meta property="og:url" content="https://itsm0rty.github.io/event-list-checker/" />
-    <meta property="og:image" content="https://itsm0rty.github.io/event-list-checker/og.png" />
+    <meta property="og:image" content="https://itsm0rty.github.io/event-list-checker/og.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Event list checker showing sheet and Luma start times side by side, with differences highlighted." />
@@ -36,14 +36,14 @@
       <div class="controls">
         <div class="filters" role="group" aria-label="Show rows">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="count" data-count="all"></span></button>
-          <button type="button" class="filter" data-filter="review" aria-pressed="false">Worth a look <span class="count" data-count="review"></span></button>
+          <button type="button" class="filter" data-filter="review" aria-pressed="false">Mismatches <span class="count" data-count="review"></span></button>
           <button type="button" class="filter" data-filter="unchecked" aria-pressed="false">Couldn't check <span class="count" data-count="unchecked"></span></button>
           <button type="button" class="filter" data-filter="match" aria-pressed="false">Matches <span class="count" data-count="match"></span></button>
         </div>
         <p class="snapshot-line"><a href="#method" id="method-link">Saved snapshot · Austin time</a></p>
       </div>
       <p class="key">
-        <strong>Worth a look</strong> means both times were readable and they differ.
+        <strong>Mismatch</strong> means the sheet and Luma show different dates or start times.
         <strong>Couldn't check</strong> means one side had no start time I could compare.
       </p>
 
